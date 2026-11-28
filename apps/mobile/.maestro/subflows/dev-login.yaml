@@ -2,12 +2,18 @@
 # Usage: runFlow with env NAME.
 appId: com.entrenos.amigosecreto
 ---
-- launchApp:
-    clearState: true
-- extendedWaitUntil:
-    visible:
-      id: dev-login-name
-    timeout: 40000
+# On the CI emulator a cold start with clearState sometimes never brings the
+# app window up (the view hierarchy holds only the system UI), on main too.
+# One relaunch gets past it; a real startup bug would fail both tries.
+- retry:
+    maxRetries: 1
+    commands:
+      - launchApp:
+          clearState: true
+      - extendedWaitUntil:
+          visible:
+            id: dev-login-name
+          timeout: 40000
 - takeScreenshot: shots/${THEME}-00-welcome
 - tapOn:
     id: dev-login-name
