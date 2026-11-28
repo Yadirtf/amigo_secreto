@@ -1,5 +1,16 @@
 #!/usr/bin/env sh
 # Play Store screenshots at the emulator's full resolution (1080×2340).
-set -eu
-maestro test apps/mobile/.maestro/store-shots.yaml -e THEME=store \
-  --debug-output maestro-debug/store-shots
+# The first cold start at full resolution is slow on the CI emulator, so the
+# app is opened once to warm up, and the flow gets a second try.
+set -u
+adb shell monkey -p com.entrenos.amigosecreto -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 60
+for try in 1 2; do
+  rm -rf shots
+  if maestro test apps/mobile/.maestro/store-shots.yaml -e THEME=store \
+    --debug-output "maestro-debug/store-shots-$try"; then
+    exit 0
+  fi
+  echo "store-shots attempt $try failed"
+done
+exit 1
