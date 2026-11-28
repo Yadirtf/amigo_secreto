@@ -10,6 +10,11 @@ on:
   pull_request:
     paths: ['apps/mobile/**', 'packages/ui/**', '.github/workflows/e2e-android.yml']
   workflow_dispatch:
+    inputs:
+      store_shots:
+        description: 'Solo tomar las capturas para Google Play (no corre las pruebas)'
+        type: boolean
+        default: false
   schedule:
     - cron: '0 9 * * *'
 
@@ -104,7 +109,7 @@ jobs:
           disable-animations: true
           script: |
             adb install -r apps/mobile/android/app/build/outputs/apk/release/app-release.apk
-            sh apps/mobile/.maestro/run-ci.sh
+            if [ "${{ inputs.store_shots }}" = "true" ]; then sh apps/mobile/.maestro/run-store-shots.sh; else sh apps/mobile/.maestro/run-ci.sh; fi
 
       - name: Upload reports
         if: always()
@@ -114,5 +119,6 @@ jobs:
           path: |
             maestro-report-*.xml
             maestro-debug
+            **/shots/*.png
             wrangler.log
           retention-days: 7

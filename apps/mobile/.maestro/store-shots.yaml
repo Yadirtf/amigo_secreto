@@ -1,0 +1,182 @@
+# Play Store screenshots with friendly sample data (not a test).
+# Run: E2E Android workflow → Run workflow → store_shots = true.
+appId: com.entrenos.amigosecreto
+name: Capturas para la tienda
+---
+# Laura creates the family group.
+- runFlow:
+    file: subflows/dev-login.yaml
+    env:
+      NAME: Laura Gómez
+- tapOn:
+    id: empty-create-group
+- tapOn:
+    id: group-name-input
+- inputText: Familia Gómez
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: group-budget-input
+- tapOn:
+    id: group-budget-input
+- inputText: '100000'
+- hideKeyboard
+- takeScreenshot: shots/store-02-create
+- tapOn:
+    id: group-form-submit
+- extendedWaitUntil:
+    visible:
+      id: invite-sheet
+    timeout: 15000
+- takeScreenshot: shots/store-03-invite
+- copyTextFrom:
+    id: invite-code
+- evalScript: ${output.code = maestro.copiedText}
+- back
+
+# Carlos joins and fills his wishlist.
+- runFlow:
+    file: subflows/logout.yaml
+- runFlow:
+    file: subflows/dev-login-again.yaml
+    env:
+      NAME: Carlos Pérez
+- runFlow:
+    file: subflows/join-with-code.yaml
+    env:
+      CODE: ${output.code}
+- tapOn: 'Agregar ideas'
+- tapOn:
+    id: wishlist-add-first
+- tapOn:
+    id: wish-text
+- inputText: Termo para el café
+- tapOn:
+    id: wish-size-M
+- tapOn:
+    id: wish-save
+- tapOn:
+    id: wish-done
+- tapOn:
+    id: wishlist-add
+- tapOn:
+    id: wish-text
+- inputText: Libro de recetas colombianas
+- tapOn:
+    id: wish-save
+- tapOn:
+    id: wish-done
+- tapOn:
+    id: wishlist-add
+- tapOn:
+    id: wish-text
+- inputText: Audífonos inalámbricos
+- tapOn:
+    id: wish-save
+- tapOn:
+    id: wish-done
+- assertVisible: 'Audífonos inalámbricos'
+- takeScreenshot: shots/store-05-wishlist
+- back
+
+# Ana and Sofía join.
+- runFlow:
+    file: subflows/logout.yaml
+- runFlow:
+    file: subflows/dev-login-again.yaml
+    env:
+      NAME: Ana Torres
+- runFlow:
+    file: subflows/join-with-code.yaml
+    env:
+      CODE: ${output.code}
+- runFlow:
+    file: subflows/logout.yaml
+- runFlow:
+    file: subflows/dev-login-again.yaml
+    env:
+      NAME: Sofía Ramírez
+- runFlow:
+    file: subflows/join-with-code.yaml
+    env:
+      CODE: ${output.code}
+
+# Laura draws and writes in the secret chat.
+- runFlow:
+    file: subflows/logout.yaml
+- runFlow:
+    file: subflows/dev-login-again.yaml
+    env:
+      NAME: Laura Gómez
+- takeScreenshot: shots/store-01-groups
+- tapOn:
+    id: group-card-Familia Gómez
+- extendedWaitUntil:
+    visible:
+      id: group-screen
+    timeout: 15000
+- takeScreenshot: shots/store-04-group
+- scrollUntilVisible:
+    element:
+      id: group-draw
+- tapOn:
+    id: group-draw
+- tapOn:
+    id: dialog-draw-confirm
+- extendedWaitUntil:
+    visible: '¡Listo! El sorteo quedó hecho.'
+    timeout: 20000
+- takeScreenshot: shots/store-06-draw-done
+- tapOn:
+    id: draw-see
+- tapOn:
+    id: reveal-ready
+- longPressOn:
+    id: reveal-gift
+- extendedWaitUntil:
+    visible:
+      id: reveal-name
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 5000
+- retry:
+    maxRetries: 1
+    commands:
+      - tapOn:
+          id: reveal-chat
+      - extendedWaitUntil:
+          visible:
+            id: friend-screen
+          timeout: 15000
+- takeScreenshot: shots/store-07-friend
+- tapOn:
+    id: chat-input
+- inputText: ¿Qué talla de camiseta usas?
+- tapOn:
+    id: chat-send
+- extendedWaitUntil:
+    notVisible: 'Enviando'
+    timeout: 15000
+- takeScreenshot: shots/store-08-chat
+
+# Dark theme (back to the groups list first).
+- repeat:
+    times: 6
+    while:
+      notVisible:
+        id: profile-button
+    commands:
+      - back
+- runFlow:
+    file: subflows/set-theme.yaml
+    env:
+      MODE: dark
+      THEME: store
+- takeScreenshot: shots/store-09-groups-dark
+- tapOn:
+    id: group-card-Familia Gómez
+- extendedWaitUntil:
+    visible:
+      id: group-screen
+    timeout: 15000
+- takeScreenshot: shots/store-10-group-dark
