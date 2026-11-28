@@ -7,6 +7,9 @@ adb shell monkey -p com.entrenos.amigosecreto -c android.intent.category.LAUNCHE
 sleep 60
 for try in 1 2; do
   rm -rf shots
+  # Start each try with empty collections (indexes stay), so Laura begins with no groups.
+  mongo=$(docker ps -q --filter ancestor=mongo:8 | head -n 1)
+  [ -n "$mongo" ] && docker exec "$mongo" mongosh --quiet entrenos_e2e --eval 'db.getCollectionNames().forEach((c) => db.getCollection(c).deleteMany({}))' >/dev/null
   if maestro test apps/mobile/.maestro/store-shots.yaml -e THEME=store \
     --debug-output "maestro-debug/store-shots-$try"; then
     # Also print the shots into the log, for sandboxes that can read job logs

@@ -11,7 +11,14 @@ appId: com.entrenos.amigosecreto
 - tapOn:
     id: dev-login-name
 - inputText: ${NAME}
-- hideKeyboard
+# hideKeyboard presses Back when the keyboard is already hidden, which leaves
+# the screen, so only hide it when it covers the button.
+- runFlow:
+    when:
+      notVisible:
+        id: dev-login-submit
+    commands:
+      - hideKeyboard
 - tapOn:
     id: dev-login-submit
 - extendedWaitUntil:
