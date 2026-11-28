@@ -154,9 +154,9 @@ def main():
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
     dst.mkdir(parents=True, exist_ok=True)
     frames = [
-        ('store-04-group', 'lavender', 'Tu amigo secreto,\nsin papelitos', 'Grupo, fecha y presupuesto en un minuto', 1.0),
+        ('store-04-group', 'lavender', 'Tu amigo secreto,\nsin papelitos', 'Sorteo justo: ni quien organiza sabe quién le tocó', 1.0),
         ('store-03-invite', 'peach', 'Invita por WhatsApp', 'Con un enlace o un código', 1.0),
-        ('store-06-draw-done', 'mint', 'Sorteo justo y secreto', 'Ni quien organiza sabe a quién le tocó', 1.0),
+        ('store-02-create', 'mint', 'Crea el grupo en un minuto', 'Pon la fecha y el presupuesto, y listo', 1.0),
         (None, 'night', '', '', 1.0),
         ('store-05-wishlist', 'butter', 'Lista de deseos', 'Para que te atinen con el regalo', 1.0),
         ('store-08-chat', 'lavender', 'Pregúntale en secreto', 'Tu amigo secreto no sabe que eres tú', 0.55),
