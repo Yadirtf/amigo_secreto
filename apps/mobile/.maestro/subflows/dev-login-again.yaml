@@ -1,0 +1,20 @@
+# Signs in again right after subflows/logout.yaml, without relaunching the app.
+# A relaunch with clearState sometimes sticks on the splash on the CI emulator
+# at full resolution, so the store screenshots flow only launches once.
+# Usage: runFlow with env NAME.
+appId: com.entrenos.amigosecreto
+---
+- extendedWaitUntil:
+    visible:
+      id: dev-login-name
+    timeout: 20000
+- tapOn:
+    id: dev-login-name
+- inputText: ${NAME}
+- hideKeyboard
+- tapOn:
+    id: dev-login-submit
+- extendedWaitUntil:
+    visible:
+      id: groups-screen
+    timeout: 20000

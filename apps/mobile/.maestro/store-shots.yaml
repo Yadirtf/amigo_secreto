@@ -38,7 +38,7 @@ name: Capturas para la tienda
 - runFlow:
     file: subflows/logout.yaml
 - runFlow:
-    file: subflows/dev-login.yaml
+    file: subflows/dev-login-again.yaml
     env:
       NAME: Carlos Pérez
 - runFlow:
@@ -83,7 +83,7 @@ name: Capturas para la tienda
 - runFlow:
     file: subflows/logout.yaml
 - runFlow:
-    file: subflows/dev-login.yaml
+    file: subflows/dev-login-again.yaml
     env:
       NAME: Ana Torres
 - runFlow:
@@ -93,7 +93,7 @@ name: Capturas para la tienda
 - runFlow:
     file: subflows/logout.yaml
 - runFlow:
-    file: subflows/dev-login.yaml
+    file: subflows/dev-login-again.yaml
     env:
       NAME: Sofía Ramírez
 - runFlow:
@@ -105,7 +105,7 @@ name: Capturas para la tienda
 - runFlow:
     file: subflows/logout.yaml
 - runFlow:
-    file: subflows/dev-login.yaml
+    file: subflows/dev-login-again.yaml
     env:
       NAME: Laura Gómez
 - takeScreenshot: shots/store-01-groups

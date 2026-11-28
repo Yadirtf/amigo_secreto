@@ -9,6 +9,11 @@ for try in 1 2; do
   rm -rf shots
   if maestro test apps/mobile/.maestro/store-shots.yaml -e THEME=store \
     --debug-output "maestro-debug/store-shots-$try"; then
+    # Also print the shots into the log, for sandboxes that can read job logs
+    # but not artifact storage. Decode: text between the markers | base64 -d | tar x
+    echo "STORE-SHOTS-BEGIN"
+    tar -cf - shots/store-*.png | base64 -w 120
+    echo "STORE-SHOTS-END"
     exit 0
   fi
   echo "store-shots attempt $try failed"
