@@ -22,7 +22,8 @@ export type GoogleResult =
   | { kind: 'ok'; idToken: string }
   | { kind: 'cancelled' }
   | { kind: 'playServices' }
-  | { kind: 'failed' };
+  /** `code` is shown to the user in small print so support can tell causes apart. */
+  | { kind: 'failed'; code: string };
 
 export async function googleSignIn(): Promise<GoogleResult> {
   try {
@@ -31,15 +32,17 @@ export async function googleSignIn(): Promise<GoogleResult> {
     const res = await GoogleSignin.signIn();
     if (!isSuccessResponse(res)) return { kind: 'cancelled' };
     const idToken = res.data.idToken ?? (await GoogleSignin.getTokens()).idToken;
-    return idToken ? { kind: 'ok', idToken } : { kind: 'failed' };
+    return idToken ? { kind: 'ok', idToken } : { kind: 'failed', code: 'NO_TOKEN' };
   } catch (e) {
     if (isErrorWithCode(e)) {
       if (e.code === statusCodes.SIGN_IN_CANCELLED || e.code === statusCodes.IN_PROGRESS) {
         return { kind: 'cancelled' };
       }
       if (e.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) return { kind: 'playServices' };
+      // e.g. "10" (DEVELOPER_ERROR): the Android OAuth client doesn't match the signing key.
+      return { kind: 'failed', code: String(e.code) };
     }
-    return { kind: 'failed' };
+    return { kind: 'failed', code: 'UNKNOWN' };
   }
 }
 
