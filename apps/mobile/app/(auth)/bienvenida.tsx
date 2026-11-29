@@ -17,7 +17,7 @@ import { useOnline } from '../../src/components/states';
 import { config, DEV_LOGIN_ENABLED, DEV_LOGIN_KEY } from '../../src/config';
 import { googleSignIn } from '../../src/features/auth/google';
 import { completeSignIn } from '../../src/features/auth/session';
-import { errorMessage } from '../../src/lib/errors';
+import { errorCode, errorMessage } from '../../src/lib/errors';
 import { haptics } from '../../src/lib/haptics';
 import { formatInviteCode } from '../../src/lib/invite';
 import { usePendingInvite } from '../../src/state/prefs';
@@ -49,7 +49,7 @@ export default function WelcomeScreen() {
       }
       if (g.kind === 'failed') {
         toast.show({
-          message: 'No pudimos entrar con Google. Intenta otra vez en un momento.',
+          message: `No pudimos entrar con Google. Intenta otra vez en un momento. (G-${g.code})`,
           kind: 'error',
         });
         haptics.error();
@@ -61,7 +61,7 @@ export default function WelcomeScreen() {
       haptics.error();
       toast.show({
         message: online
-          ? 'No pudimos entrar con Google. Intenta otra vez en un momento.'
+          ? `No pudimos entrar con Google. Intenta otra vez en un momento. (API-${errorCode(e) ?? 'RED'})`
           : errorMessage(e, 'login'),
         kind: 'error',
       });
