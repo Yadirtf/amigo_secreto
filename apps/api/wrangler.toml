@@ -36,4 +36,6 @@ APP_ENV = "production"
 MONGODB_DB = "entrenos"
 ANDROID_PACKAGE = "com.entrenos.amigosecreto"
 PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.entrenos.amigosecreto"
-ANDROID_CERT_FINGERPRINTS = ""
+# Play App Signing certificates (classic, post-quantum and previous key), from
+# Play Console → Protegido con Play → Firma de apps.
+ANDROID_CERT_FINGERPRINTS = "28:1B:E8:91:62:2E:55:FE:F6:C6:18:DC:5B:08:DA:0A:5D:F2:67:7F:B6:2C:4A:86:C1:1F:DA:C8:0C:73:29:A5,88:51:B9:52:0C:15:29:1B:A8:B1:09:BA:CB:50:CA:C8:C6:38:A9:C1:CB:54:FC:09:1B:03:3B:82:55:CD:1A:BC,FF:47:AB:44:52:03:61:B9:8D:03:68:7D:71:FA:93:00:9D:44:87:06:F9:08:42:C8:32:9B:54:0A:9E:D5:66:9C"
