@@ -39,6 +39,7 @@ import type { PushTokenStore, RateLimiter } from '../infra/platform.js';
 import { HttpError, toErrorResponse } from './errors.js';
 import { landingPage, assetLinks } from './landing.js';
 import { privacyPage } from './privacy.js';
+import { childSafetyPage } from './child-safety.js';
 import { openApiDocument } from './openapi.js';
 import type { BackgroundQueue } from '../infra/background.js';
 
@@ -201,6 +202,16 @@ export function createApp(getContainer: (c: Context) => Promise<Container> | Con
       "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
     );
     return c.html(privacyPage(config.contactEmail));
+  });
+
+  app.get('/seguridad-infantil', (c) => {
+    const { config } = c.get('container');
+    c.header('Cache-Control', 'public, max-age=3600');
+    c.header(
+      'Content-Security-Policy',
+      "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
+    );
+    return c.html(childSafetyPage(config.contactEmail));
   });
 
   const v1 = new Hono<Env>();
