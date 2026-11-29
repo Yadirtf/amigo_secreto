@@ -47,14 +47,19 @@ export function renderMarkdown(md: string): string {
 }
 
 export function privacyPage(contactEmail: string | null): string {
+  return htmlPage('Política de privacidad · Entre Nos', POLICY_MARKDOWN, contactEmail);
+}
+
+/** A static legal page from the Markdown subset, with the contact filled in. */
+export function htmlPage(title: string, markdown: string, contactEmail: string | null): string {
   const contact = contactEmail ?? 'la ficha de la app en Google Play';
-  const body = renderMarkdown(POLICY_MARKDOWN.replaceAll('[tu correo]', contact));
+  const body = renderMarkdown(markdown.replaceAll('[tu correo]', contact));
   return `<!doctype html>
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Política de privacidad · Entre Nos</title>
+<title>${escape(title)}</title>
 <style>
 :root{--bg:#FFF8F3;--fg:#2B1E1A;--muted:#6B5A53;--primary:#C2453A}
 @media (prefers-color-scheme:dark){:root{--bg:#1A1412;--fg:#F5ECE6;--muted:#C9B8AE;--primary:#FF8A7A}}

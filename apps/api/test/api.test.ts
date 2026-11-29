@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { POLICY_MARKDOWN } from '../src/http/privacy.js';
+import { CHILD_SAFETY_MARKDOWN } from '../src/http/child-safety.js';
 import { BackgroundQueue } from '../src/infra/background.js';
 import { harness } from './harness.js';
 
@@ -399,6 +400,20 @@ describe('public pages', () => {
       'utf8',
     );
     expect(POLICY_MARKDOWN).toBe(doc);
+  });
+  it('serves the child safety standards that match the published doc', async () => {
+    const h = harness();
+    const r = await h.call('GET', '/seguridad-infantil');
+    expect(r.status).toBe(200);
+    expect(r.text).toContain('<h1>Estándares de seguridad infantil — Entre Nos</h1>');
+    expect(r.text).toContain('contacto@example.com');
+    expect(r.text).not.toContain('[tu correo]');
+    expect(r.headers.get('content-security-policy')).toContain("default-src 'none'");
+    const doc = readFileSync(
+      new URL('../../../docs/tienda/estandares-seguridad-infantil.md', import.meta.url),
+      'utf8',
+    );
+    expect(CHILD_SAFETY_MARKDOWN).toBe(doc);
   });
   it('closes the per-request connection only after background work', async () => {
     const h = harness();
