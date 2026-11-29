@@ -401,6 +401,16 @@ describe('public pages', () => {
     );
     expect(POLICY_MARKDOWN).toBe(doc);
   });
+  it('serves a home page that describes the app and links the policies', async () => {
+    const h = harness();
+    const r = await h.call('GET', '/');
+    expect(r.status).toBe(200);
+    expect(r.text).toContain('<h1>Entre Nos</h1>');
+    expect(r.text).toContain('href="/privacidad"');
+    expect(r.text).toContain('href="/seguridad-infantil"');
+    expect(r.text).toContain('contacto@example.com');
+    expect(r.headers.get('content-security-policy')).toContain("default-src 'none'");
+  });
   it('serves the child safety standards that match the published doc', async () => {
     const h = harness();
     const r = await h.call('GET', '/seguridad-infantil');
