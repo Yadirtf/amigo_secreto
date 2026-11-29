@@ -40,6 +40,7 @@ import { HttpError, toErrorResponse } from './errors.js';
 import { landingPage, assetLinks } from './landing.js';
 import { privacyPage } from './privacy.js';
 import { childSafetyPage } from './child-safety.js';
+import { homePage } from './home.js';
 import { openApiDocument } from './openapi.js';
 import type { BackgroundQueue } from '../infra/background.js';
 
@@ -178,6 +179,15 @@ export function createApp(getContainer: (c: Context) => Promise<Container> | Con
   });
 
   app.get('/health', (c) => c.json({ ok: true }));
+  app.get('/', (c) => {
+    const { config } = c.get('container');
+    c.header('Cache-Control', 'public, max-age=3600');
+    c.header(
+      'Content-Security-Policy',
+      "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
+    );
+    return c.html(homePage(config.playStoreUrl, config.contactEmail));
+  });
   app.get('/.well-known/assetlinks.json', (c) => {
     const { config } = c.get('container');
     c.header('Cache-Control', 'public, max-age=3600');
