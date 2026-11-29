@@ -43,14 +43,16 @@ async function compress(uri: string): Promise<string | null> {
   return null;
 }
 
-/** Asks for permission only when the user taps the option (in context). */
+/**
+ * The camera asks for permission only when the user taps it (in context).
+ * The gallery uses the system photo picker, which needs no permission.
+ */
 export async function pickPhoto(source: PhotoSource): Promise<PickResult> {
   try {
-    const perm =
-      source === 'camera'
-        ? await ImagePicker.requestCameraPermissionsAsync()
-        : await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) return { kind: 'denied' };
+    if (source === 'camera') {
+      const perm = await ImagePicker.requestCameraPermissionsAsync();
+      if (!perm.granted) return { kind: 'denied' };
+    }
     const options: ImagePicker.ImagePickerOptions = {
       mediaTypes: ['images'],
       allowsEditing: true,

@@ -76,6 +76,16 @@ jobs:
           npx expo prebuild -p android --no-install --clean
           cd android && ./gradlew bundleRelease --no-daemon --build-cache \
             -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
+      - name: No broad photo permissions
+        working-directory: apps/mobile/android/app/build
+        # Play asks for a justification of READ_MEDIA_* and rejects it for an
+        # occasional profile photo; the system photo picker needs none.
+        run: |
+          MANIFEST=$(find intermediates -name AndroidManifest.xml -path '*merged_manifest*' -path '*release*' | head -n 1)
+          echo "Manifest: $MANIFEST"
+          if grep -n 'READ_MEDIA_\|READ_EXTERNAL_STORAGE' "$MANIFEST"; then
+            echo "::error::El AAB pide permiso de fotos y videos"; exit 1
+          fi
       - name: Verify signature and summary
         working-directory: apps/mobile/android/app/build/outputs
         run: |
