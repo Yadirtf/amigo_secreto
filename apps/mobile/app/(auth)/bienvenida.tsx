@@ -61,7 +61,7 @@ export default function WelcomeScreen() {
       haptics.error();
       toast.show({
         message: online
-          ? `No pudimos entrar con Google. Intenta otra vez en un momento. (API-${errorCode(e) ?? 'RED'})`
+          ? `No pudimos entrar con Google. Intenta otra vez en un momento. (${errorCode(e) ? `API-${errorCode(e)}` : `APP-${e instanceof Error ? e.name : 'X'}`})`
           : errorMessage(e, 'login'),
         kind: 'error',
       });
