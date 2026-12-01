@@ -13,7 +13,8 @@ const privacyUrl = process.env.EXPO_PUBLIC_PRIVACY_URL ?? `${apiUrl}/privacidad`
 export const config = {
   apiUrl,
   appEnv: process.env.EXPO_PUBLIC_APP_ENV ?? 'development',
-  googleWebClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '',
+  // Trimmed: a stray space or newline in the CI secret makes sign-in fail with G-10.
+  googleWebClientId: (process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? '').trim(),
   privacyUrl,
   termsUrl: process.env.EXPO_PUBLIC_TERMS_URL ?? privacyUrl,
   helpUrl: process.env.EXPO_PUBLIC_HELP_URL ?? '',

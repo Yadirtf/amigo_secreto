@@ -36,6 +36,27 @@ jobs:
             echo "::error::Faltan los secretos de la llave de subida (docs/DEPLOY.md, 'Llave de subida')."
             exit 1
           fi
+      - name: Check Google web client id
+        # A wrong value here makes "Continuar con Google" fail with G-10
+        # (DEVELOPER_ERROR). It must be the *Web* client, from the same Google
+        # Cloud project as the Android client that holds Play's SHA-1.
+        env:
+          ID: ${{ secrets.GOOGLE_WEB_CLIENT_ID }}
+        run: |
+          if [ -z "$ID" ]; then
+            echo "::error::Falta el secreto GOOGLE_WEB_CLIENT_ID (docs/DEPLOY.md, paso 5)."; exit 1
+          fi
+          if ! printf '%s' "$ID" | grep -Eq '^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$'; then
+            echo "::error::GOOGLE_WEB_CLIENT_ID no parece un client ID de Google (¿espacios, comillas o salto de línea?)."; exit 1
+          fi
+          # The number before the dash is the Google Cloud project number. Not
+          # secret (it ships inside the app); shown so it can be compared with
+          # the Android client's project.
+          {
+            echo "### Google Sign-In"
+            echo "- Proyecto de Google Cloud del client ID web: \`${ID%%-*}\`"
+            echo "- El cliente Android con la SHA-1 de *Clave de firma de apps* de Play debe estar en ese mismo proyecto."
+          } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
