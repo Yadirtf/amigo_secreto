@@ -7,11 +7,11 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "mongodb": "^7.9.1"
+    "mongodb": "^7.10.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261127.1",
+    "@cloudflare/workers-types": "^5.20261207.1",
     "@types/node": "^22.20.7",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.171.1"
   }
 }
